@@ -1,0 +1,15 @@
+[project]
+name = "audio-transcriber"
+version = "1.0.0"
+description = "Transcribe audio/video (local file or YouTube link) to Word via faster-whisper + yt-dlp"
+requires-python = ">=3.10"
+dependencies = [
+    "faster-whisper==1.2.1",
+    "python-docx>=1.1",
+    # ctranslate2 / onnxruntime / av come in automatically as faster-whisper deps
+]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.10",
+]
