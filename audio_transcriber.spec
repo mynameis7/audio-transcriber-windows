@@ -9,12 +9,16 @@ Result: dist/AudioTranscriber/AudioTranscriber.exe  (distribute the whole folder
 """
 from PyInstaller.utils.hooks import collect_all
 
-hiddenimports = ["faster_whisper", "docx"]
+hiddenimports = [
+    "faster_whisper", "docx", "numpy", "tokenizers", "huggingface_hub",
+    "ctranslate2", "onnxruntime", "av",
+]
 datas, binaries = [], []
 
 # These packages ship native libraries / data files that PyInstaller's
 # dependency analysis can miss - collect everything they ship.
-for pkg in ("faster_whisper", "ctranslate2", "onnxruntime", "av"):
+for pkg in ("faster_whisper", "ctranslate2", "onnxruntime", "av",
+            "tokenizers", "numpy", "huggingface_hub"):
     try:
         d, b, h = collect_all(pkg)
         datas += d
